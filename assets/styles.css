@@ -152,6 +152,8 @@ th { font: 600 12px var(--mono); letter-spacing: .12em; text-transform: uppercas
 .answer td, .answer th { border-color: var(--line-dark); color: var(--cream); }
 .answer th { color: var(--lime); }
 .answer p { color: var(--muted-dark); font-size: 14px; }
+.answer li { color: var(--cream); }  /* beats .prose li, which is dark on the ink box */
+.answer a { color: var(--lime); }
 .cta-band { background: var(--lime); border-radius: var(--r-lg); padding: 40px; }
 .cta-band .btn { background: var(--ink); color: var(--lime); }
 .cta-band p, .cta-band li { color: var(--text) !important; }
