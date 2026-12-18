@@ -72,10 +72,12 @@ document.addEventListener('click', (e) => {
 
 // Contact form: FormSubmit sends the visitor back to /contact/#sent after a successful submission.
 (() => {
-  const note = location.hash === '#sent' && document.querySelector('.form-sent');
+  // Licence-for-sale page has two forms: #sent-buyer / #sent-seller pick the matching note
+  const h = location.hash;
+  const note = h.startsWith('#sent') && (document.querySelector(`.form-sent[data-hash="${CSS.escape(h)}"]`) || (h === '#sent' && document.querySelector('.form-sent')));
   if (!note) return;
   note.hidden = false;
   note.scrollIntoView({ block: 'center' });
-  window.gtag?.('event', 'generate_lead', { form: 'contact' });  // gtag exists only after consent (analytics.js runs first)
+  window.gtag?.('event', 'generate_lead', { form: h === '#sent' ? 'contact' : h.slice(6) });  // gtag exists only after consent (analytics.js runs first)
   history.replaceState(null, '', location.pathname + location.search);  // a reload must not count the lead twice
 })();
