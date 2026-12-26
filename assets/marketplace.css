@@ -1,10 +1,25 @@
 /* Marketplace pages only; tokens and base components come from styles.css. */
 .mk:not(.doc) { padding-top: 70px; padding-bottom: 100px; }
-.mk-filters { display: flex; flex-wrap: wrap; gap: 18px; align-items: end; }
-.mk-filters[hidden], .mk .card[hidden] { display: none; }
-.mk-filters label { display: grid; gap: 8px; font: 600 12px var(--mono); letter-spacing: .1em; text-transform: uppercase; }
-.mk-filters select { font: 500 16px var(--sans); padding: 12px 14px; min-width: 220px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--text); }
-.mk-filters p { margin: 0 0 12px; color: var(--muted); }
+.mk-filters { display: grid; gap: 18px; }
+.mk-filters[hidden], .mk .card[hidden], .mk-clear[hidden] { display: none; }
+.mk-label { font: 600 12px/1.5 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+.mk-search { display: grid; gap: 8px; max-width: 460px; }
+.mk-search input { font: 500 16px var(--sans); padding: 13px 16px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--text); width: 100%; }
+.mk-search input:focus { outline: 2px solid var(--ink); outline-offset: 1px; }
+.mk-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.mk-group .mk-label { flex-basis: 100%; }
+.mk-chip { font: 600 15px/1.2 var(--sans); letter-spacing: -.02em; padding: 11px 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--cream); color: var(--text); cursor: pointer; transition: background .15s, color .15s, border-color .15s; }
+.mk-chip span { font: 500 13px var(--mono); opacity: .7; margin-left: 4px; }
+.mk-chip:hover:not(:disabled) { border-color: var(--ink); }
+.mk-chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--lime); }
+.mk-chip:disabled { opacity: .4; cursor: default; }
+.mk-chip:focus-visible, .mk-clear:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.mk-bar { display: flex; gap: 18px; align-items: center; min-height: 40px; border-top: 1px solid var(--line); padding-top: 16px; }
+.mk-bar p { margin: 0; font-weight: 600; }
+.mk-clear { font: 600 15px var(--sans); background: none; border: 0; padding: 8px 0; color: var(--text); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+/* Only the cards move when a filter changes */
+.mk-moving { view-transition-name: none; }
+::view-transition-group(*) { animation-duration: .25s; }
 .mk .cards { margin: 30px 0 40px; }
 .mk .card { position: relative; }
 .mk .card:hover { border-color: var(--ink); }
@@ -25,3 +40,9 @@
 .mk #interest { scroll-margin-top: 100px; }
 .mk .form .check { display: block; } /* shared .check is flex, which splits the sentence around its link */
 .mk .form .check input { margin: 0 8px 0 0; vertical-align: middle; }
+/* Phones: each filter row swipes sideways so the listings stay near the top */
+@media (max-width: 700px) {
+  .mk-group { flex-wrap: nowrap; overflow-x: auto; padding: 24px 3px 6px; margin: 0 -3px; position: relative; scrollbar-width: thin; }
+  .mk-group .mk-label { position: absolute; left: 3px; top: 0; }
+  .mk-chip { flex: none; }
+}
