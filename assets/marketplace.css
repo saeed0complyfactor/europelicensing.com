@@ -46,3 +46,6 @@
   .mk-group .mk-label { position: absolute; left: 3px; top: 0; }
   .mk-chip { flex: none; }
 }
+.mk-copy { margin: 56px 0 0; max-width: 760px; }
+.mk-browse { margin: 48px 0; }
+.mk-browse ul { display: flex; flex-wrap: wrap; gap: 10px 24px; padding: 0; list-style: none; }
