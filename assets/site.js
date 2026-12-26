@@ -14,13 +14,24 @@ document.addEventListener('click', (e) => {
   }
 });
 
-// Mobile menu: toggle a class the template CSS can't provide without its runtime.
-document.addEventListener('click', (e) => {
-  const btn = e.target.closest('[data-framer-name="Hamburger"]');
-  if (!btn) return;
-  const nav = btn.closest('nav, [data-framer-name="Phone"]');
-  if (nav) nav.classList.toggle('menu-open');
-});
+// Header (build.py site_header()): burger on small screens; a click outside or Escape closes any open menu.
+(() => {
+  const head = document.querySelector('.el-head');
+  const burger = head && head.querySelector('.el-burger');
+  if (!burger) return;
+  const menu = (open) => { head.classList.toggle('open', open); burger.setAttribute('aria-expanded', open); };
+  burger.addEventListener('click', () => menu(!head.classList.contains('open')));
+  document.addEventListener('click', (e) => {
+    head.querySelectorAll('details[open]').forEach((d) => { if (!d.contains(e.target)) d.open = false; });
+    if (!head.contains(e.target)) menu(false);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    const open = head.querySelector('details[open]');
+    if (open) { open.open = false; open.querySelector('summary').focus(); }
+    else if (head.classList.contains('open')) { menu(false); burger.focus(); }
+  });
+})();
 
 // Scroll reveal: freeze.py marks the elements Framer faded in on appear (headings fade word by word).
 (() => {
@@ -60,14 +71,6 @@ document.addEventListener('click', (e) => {
   };
   addEventListener('scroll', update, { passive: true });
   update();
-})();
-
-// Language switcher: build.py appends it after the header; move it into the visible nav row next to "Book a call".
-(() => {
-  const sw = document.querySelector('.el-lang');
-  const row = [...document.querySelectorAll('[data-framer-name="Button Wrapper"]')].find((e) => e.offsetParent && e.closest('[data-framer-name="Nav Container"]'));
-  if (sw && row) { row.prepend(sw); sw.classList.add('in-nav'); }
-  document.addEventListener('click', (e) => { if (sw && sw.open && !sw.contains(e.target)) sw.open = false; });
 })();
 
 // Contact form: FormSubmit sends the visitor back to /contact/#sent after a successful submission.
