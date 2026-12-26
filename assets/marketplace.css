@@ -1,0 +1,27 @@
+/* Marketplace pages only; tokens and base components come from styles.css. */
+.mk:not(.doc) { padding-top: 70px; padding-bottom: 100px; }
+.mk-filters { display: flex; flex-wrap: wrap; gap: 18px; align-items: end; }
+.mk-filters[hidden], .mk .card[hidden] { display: none; }
+.mk-filters label { display: grid; gap: 8px; font: 600 12px var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+.mk-filters select { font: 500 16px var(--sans); padding: 12px 14px; min-width: 220px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--text); }
+.mk-filters p { margin: 0 0 12px; color: var(--muted); }
+.mk .cards { margin: 30px 0 40px; }
+.mk .card { position: relative; }
+.mk .card:hover { border-color: var(--ink); }
+.mk .card h2 { font-size: 24px; line-height: 1.2; letter-spacing: -.04em; }
+.mk .card h2 a { text-decoration: none; }
+.mk .card h2 a::after { content: ""; position: absolute; inset: 0; border-radius: var(--r-lg); } /* whole card is the link */
+.mk .card h2 a:focus-visible { outline: 0; }
+.mk .card h2 a:focus-visible::after { outline: 2px solid var(--ink); outline-offset: 2px; }
+.mk dl { margin: 12px 0 0; font-size: 15px; }
+.mk dl div { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-top: 1px solid var(--line); }
+.mk dt { color: var(--muted); }
+.mk dd { margin: 0; text-align: right; }
+.mk-status { align-self: flex-start; display: inline-block; font: 600 12px/1.5 var(--mono); letter-spacing: .08em; text-transform: uppercase; padding: 4px 12px; border-radius: 999px; margin-bottom: 18px; background: var(--lime); color: var(--ink); }
+.mk-under-offer { background: var(--beige); }
+.mk-sold { background: var(--text); color: var(--cream); }
+.page-hero .mk-sold { background: var(--cream); color: var(--ink); }
+.mk .mk-sample { flex: none; background: #fff1c2; color: #5c4500; border: 1px dashed #a07d00; border-radius: 8px; padding: 8px 12px; font-size: 14px; }
+.mk #interest { scroll-margin-top: 100px; }
+.mk .form .check { display: block; } /* shared .check is flex, which splits the sentence around its link */
+.mk .form .check input { margin: 0 8px 0 0; vertical-align: middle; }
